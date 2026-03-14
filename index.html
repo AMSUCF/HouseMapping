@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Western US House-Hunting Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body { margin: 0; padding: 0; }
+        #map { width: 100vw; height: 100vh; }
+        .info-panel {
+            padding: 10px 14px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            max-width: 300px;
+            line-height: 1.5;
+        }
+        .info-panel h3 { margin: 0 0 8px; }
+        .legend-color {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            margin-right: 6px;
+            vertical-align: middle;
+            border: 1px solid #999;
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        const map = L.map('map').setView([40.5, -114], 5);
+
+        // Base layer
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 18,
+        }).addTo(map);
+
+        // Load all data sources in parallel, build map when ready
+        Promise.all([
+            fetch('output/layers.json').then(r => r.json()),
+            fetch('data/states.geojson').then(r => r.json()),
+            fetch('output/airports.geojson').then(r => r.json()),
+            fetch('output/costcos.geojson').then(r => r.json()),
+        ])
+        .then(([layersMeta, statesData, airportsData, costcosData]) => {
+            const overlays = {};
+
+            // Raster overlay layers
+            const layerLabels = {
+                dust_mite: 'Dust Mite Hostile Zone',
+                summer_heat: 'Cool Summers (<85\u00b0F)',
+                airport_buffer: 'Near Airport (100 mi)',
+                costco_buffer: 'Near Costco (75 mi)',
+                candidate: 'Candidate Zones (all criteria)',
+            };
+            for (const [name, meta] of Object.entries(layersMeta)) {
+                const overlay = L.imageOverlay(
+                    meta.file,
+                    meta.bounds,
+                    { opacity: 0.7, interactive: false }
+                );
+                overlays[layerLabels[name] || name] = overlay;
+                if (name === 'candidate') overlay.addTo(map);
+            }
+
+            // State boundaries
+            overlays['State Boundaries'] = L.geoJSON(statesData, {
+                style: { color: '#666', weight: 1.5, fillOpacity: 0 },
+            }).addTo(map);
+
+            // Airport markers
+            overlays['Airports'] = L.geoJSON(airportsData, {
+                pointToLayer: (feature, latlng) =>
+                    L.circleMarker(latlng, {
+                        radius: 5, fillColor: '#1E90FF',
+                        color: '#fff', weight: 1, fillOpacity: 0.8,
+                    }),
+                onEachFeature: (feature, layer) => {
+                    const p = feature.properties;
+                    layer.bindPopup(
+                        `<b>${p.iata}</b> \u2014 ${p.name}<br>` +
+                        `${p.city}, ${p.state}<br>` +
+                        `${Number(p.enplanements).toLocaleString()} annual passengers`
+                    );
+                },
+            });
+
+            // Costco markers
+            overlays['Costco Locations'] = L.geoJSON(costcosData, {
+                pointToLayer: (feature, latlng) =>
+                    L.circleMarker(latlng, {
+                        radius: 3, fillColor: '#FF1493',
+                        color: '#fff', weight: 1, fillOpacity: 0.8,
+                    }),
+                onEachFeature: (feature, layer) => {
+                    const p = feature.properties;
+                    layer.bindPopup(`<b>Costco</b><br>${p.city}, ${p.state}`);
+                },
+            });
+
+            // Layer control
+            L.control.layers(null, overlays, {
+                collapsed: false, position: 'topright',
+            }).addTo(map);
+        })
+        .catch(err => {
+            console.error('Failed to load map data:', err);
+            document.getElementById('map').innerHTML =
+                '<div style="padding:2em;text-align:center">' +
+                '<h2>Map data not found</h2>' +
+                '<p>Run <code>python process.py</code> first, then serve with ' +
+                '<code>python -m http.server 8000</code></p></div>';
+        });
+
+        // Legend
+        const legend = L.control({ position: 'bottomright' });
+        legend.onAdd = function () {
+            const div = L.DomUtil.create('div', 'info-panel');
+            div.innerHTML = `
+                <h3>Legend</h3>
+                <div><span class="legend-color" style="background:rgba(0,200,0,0.6)"></span> Candidate Zones</div>
+                <div><span class="legend-color" style="background:rgba(138,43,226,0.5)"></span> Dust Mite Hostile</div>
+                <div><span class="legend-color" style="background:rgba(255,140,0,0.5)"></span> Cool Summers</div>
+                <div><span class="legend-color" style="background:rgba(30,144,255,0.4)"></span> Near Airport</div>
+                <div><span class="legend-color" style="background:rgba(255,20,147,0.4)"></span> Near Costco</div>
+            `;
+            return div;
+        };
+        legend.addTo(map);
+    </script>
+</body>
+</html>
