@@ -10,14 +10,47 @@ import config
 
 def authenticate():
     """Authenticate and initialize GEE. Prompts user if needed."""
+    project = config.GEE_PROJECT
+
+    if not project:
+        print()
+        print("=" * 60)
+        print("Google Earth Engine requires a Google Cloud project.")
+        print()
+        print("If you don't have one yet:")
+        print("  1. Go to https://console.cloud.google.com/projectcreate")
+        print("  2. Create a project (any name, e.g. 'house-mapping')")
+        print("  3. Go to https://console.cloud.google.com/apis/library/earthengine.googleapis.com")
+        print("  4. Click 'Enable' to activate the Earth Engine API")
+        print("  5. Register for Earth Engine at https://signup.earthengine.google.com")
+        print("=" * 60)
+        print()
+        project = input("Enter your Google Cloud project ID: ").strip()
+        if not project:
+            print("Error: A project ID is required.")
+            sys.exit(1)
+        # Save it to config for future runs
+        _save_project_to_config(project)
+
     try:
-        ee.Initialize(project='earthengine-legacy')
+        ee.Initialize(project=project)
     except Exception:
         print("GEE authentication required. A browser window will open.")
-        print("Follow the prompts to authorize access.")
         ee.Authenticate()
-        ee.Initialize(project='earthengine-legacy')
-    print("GEE authenticated successfully.")
+        ee.Initialize(project=project)
+    print(f"GEE authenticated successfully (project: {project}).")
+
+
+def _save_project_to_config(project):
+    """Write the project ID back to config.py so the user doesn't have to enter it again."""
+    config_path = os.path.join(os.path.dirname(__file__), 'config.py')
+    with open(config_path, 'r') as f:
+        content = f.read()
+    content = content.replace("GEE_PROJECT = ''", f"GEE_PROJECT = '{project}'")
+    with open(config_path, 'w') as f:
+        f.write(content)
+    config.GEE_PROJECT = project
+    print(f"Saved project ID '{project}' to config.py.")
 
 
 def get_western_us_region():

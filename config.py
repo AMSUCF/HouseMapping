@@ -29,6 +29,11 @@ WESTERN_STATE_FIPS = [
     '56',  # WY
 ]
 
+# Google Earth Engine project ID
+# Set this to your GCP project ID after creating one.
+# If empty, the script will prompt you.
+GEE_PROJECT = ''
+
 # GEE export settings
 EXPORT_SCALE_M = 5000  # ~5km resolution
 EXPORT_CRS = 'EPSG:4326'
