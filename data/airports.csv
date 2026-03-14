@@ -1,0 +1,56 @@
+iata,name,city,state,lat,lon,enplanements
+DEN,Denver International,Denver,CO,39.8561,-104.6737,40012895
+LAX,Los Angeles International,Los Angeles,CA,33.9425,-118.4081,37760834
+LAS,Harry Reid International,Las Vegas,NV,36.0801,-115.1522,28244966
+PHX,Phoenix Sky Harbor International,Phoenix,AZ,33.4373,-112.0078,25595723
+SEA,Seattle-Tacoma International,Seattle,WA,47.4502,-122.3088,25414592
+SFO,San Francisco International,San Francisco,CA,37.6213,-122.3790,25078968
+SLC,Salt Lake City International,Salt Lake City,UT,40.7884,-111.9778,13543570
+SAN,San Diego International,San Diego,CA,32.7336,-117.1897,12780013
+PDX,Portland International,Portland,OR,45.5898,-122.5951,8639088
+SMF,Sacramento International,Sacramento,CA,38.6954,-121.5908,6679426
+SJC,Norman Y Mineta San Jose International,San Jose,CA,37.3626,-121.9291,5822019
+SNA,John Wayne/Orange County,Santa Ana,CA,33.6757,-117.8682,5370273
+OAK,Oakland San Francisco Bay,Oakland,CA,37.7213,-122.2208,5292736
+ONT,Ontario International,Ontario,CA,34.0560,-117.6012,3494554
+BUR,Bob Hope,Burbank,CA,34.2005,-118.3585,3383237
+ABQ,Albuquerque International Sunport,Albuquerque,NM,35.0402,-106.6091,2690218
+BOI,Boise Air Terminal/Gowen Field,Boise,ID,43.5644,-116.2228,2475370
+RNO,Reno/Tahoe International,Reno,NV,39.4991,-119.7681,2377780
+GEG,Spokane International,Spokane,WA,47.6199,-117.5338,2064142
+LGB,Long Beach Daugherty Field,Long Beach,CA,33.8177,-118.1516,2031810
+TUS,Tucson International,Tucson,AZ,32.1161,-110.9410,1959789
+PSP,Palm Springs International,Palm Springs,CA,33.8297,-116.5070,1617586
+BZN,Bozeman Yellowstone International,Bozeman,MT,45.7772,-111.1530,1321790
+FAT,Fresno Yosemite International,Fresno,CA,36.7762,-119.7181,1318250
+COS,City of Colorado Springs Municipal,Colorado Springs,CO,38.8058,-104.7007,1248261
+IWA,Mesa Gateway,Mesa,AZ,33.3078,-111.6556,978296
+EUG,Mahlon Sweet Field,Eugene,OR,44.1246,-123.2119,824952
+SBA,Santa Barbara Municipal,Santa Barbara,CA,34.4262,-119.8404,696396
+RDM,Roberts Field,Redmond,OR,44.2541,-121.1500,601152
+JAC,Jackson Hole,Jackson,WY,43.6073,-110.7377,518754
+MSO,Missoula Montana,Missoula,MT,46.9163,-114.0906,511553
+GPI,Glacier Park International,Kalispell,MT,48.3105,-114.2560,503816
+MFR,Rogue Valley International/Medford,Medford,OR,42.3742,-122.8735,503733
+PSC,Tri-Cities,Pasco,WA,46.2647,-119.1190,476639
+BIL,Billings Logan International,Billings,MT,45.8077,-108.5430,475334
+PVU,Provo Municipal,Provo,UT,40.2192,-111.7235,455219
+STS,Charles M Schulz/Sonoma County,Santa Rosa,CA,38.5090,-122.8128,382556
+SBP,San Luis Obispo County Regional,San Luis Obispo,CA,35.2368,-120.6424,366428
+ASE,Aspen-Pitkin County/Sardy Field,Aspen,CO,39.2232,-106.8688,349781
+MRY,Monterey Regional,Monterey,CA,36.5870,-121.8430,305434
+IDA,Idaho Falls Regional,Idaho Falls,ID,43.5146,-112.0702,301674
+EGE,Eagle County Regional,Eagle,CO,39.6426,-106.9159,282849
+PAE,Seattle Paine Field International,Everett,WA,47.9063,-122.2816,275996
+GJT,Grand Junction Regional,Grand Junction,CO,39.1224,-108.5267,270935
+BLI,Bellingham International,Bellingham,WA,48.7928,-122.5375,266703
+MTJ,Montrose Regional,Montrose,CO,38.5098,-107.8938,264973
+DRO,Durango-La Plata County,Durango,CO,37.1515,-107.7538,250640
+HDN,Yampa Valley,Hayden,CO,40.4812,-107.2177,226830
+BFL,Meadows Field,Bakersfield,CA,35.4336,-119.0568,195148
+GTF,Great Falls International,Great Falls,MT,47.4820,-111.3707,186778
+SAF,Santa Fe Regional,Santa Fe,NM,35.6171,-106.0892,180248
+SGU,St George Regional,St. George,UT,37.0364,-113.5103,161201
+ACV,California Redwood Coast-Humboldt County,Arcata,CA,40.9781,-124.1086,133682
+SUN,Friedman Memorial,Hailey,ID,43.5044,-114.2966,121123
+HLN,Helena Regional,Helena,MT,46.6068,-111.9827,101591
